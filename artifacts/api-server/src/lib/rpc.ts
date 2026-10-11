@@ -3,6 +3,10 @@ import { logger } from "./logger";
 
 const RPC_HOST = process.env["NODE_RPC_HOST"] ?? "127.0.0.1";
 const RPC_PORT = process.env["NODE_RPC_PORT"] ?? "19556";
+// The node selects the wallet by the X-LegacyCoin-Wallet HTTP header (see
+// internal/rpc/server.go). Without it every call hits the default wallet, which
+// no longer receives the mining rewards — those land in the "pool" wallet.
+const RPC_WALLET = (process.env["NODE_RPC_WALLET"] ?? "pool").trim();
 
 function getRPCCredentials(): { user: string; pass: string } {
   const cookiePath = process.env["NODE_RPC_COOKIE"];
@@ -35,6 +39,9 @@ async function rpcCallWithRetry(
     "Content-Type": "application/json",
     "Authorization": "Basic " + Buffer.from(`${RPC_CRED.user}:${RPC_CRED.pass}`).toString("base64"),
   };
+  if (RPC_WALLET) {
+    headers["X-LegacyCoin-Wallet"] = RPC_WALLET;
+  }
 
   const res = await fetch(url, { method: "POST", headers, body });
   if (res.status === 429) {
