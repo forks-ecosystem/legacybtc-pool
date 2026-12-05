@@ -127,7 +127,7 @@ export default function Start() {
           <div className="bg-primary/10 border border-primary/20 p-4 rounded-md">
             <h4 className="font-mono font-bold text-primary mb-2">Important Notes</h4>
             <ul className="list-disc list-inside font-mono text-sm text-muted-foreground space-y-1 ml-4">
-              <li>Use your exact LegacyCoin (LBTC) wallet address (from Cold Wallet).</li>
+              <li>Use your exact LegacyCoin (LBTC) wallet address (from Exchange ForkEX or Cold Wallet).</li>
               <li>Add your worker name if wont.</li>
               <li>Password field (--passwor) is ignored but traditionally set to 'x'.</li>
               <li>Payouts run automatically when your pending balance reaches {config.payoutThreshold} {config.ticker}.</li>
