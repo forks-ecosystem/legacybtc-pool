@@ -24,7 +24,7 @@ import { isNodeReachable, getBlockchainInfo, DIFF1_HASHES } from "../lib/rpc";
 const router: IRouter = Router();
 
 const SATOSHI = 100000000;
-const STRATUM_HOST = process.env["STRATUM_HOST"] ?? "pool.legacybtc.example.com";
+const STRATUM_HOST = process.env["STRATUM_HOST"] ?? "forkex.life";
 const SOLO_PORT = parseInt(process.env["STRATUM_SOLO_PORT"] ?? "3331");
 const PPLNS_PORT = parseInt(process.env["STRATUM_PPLNS_PORT"] ?? "3333");
 const DEV_FEE = Math.round(parseFloat(process.env["DEV_FEE"] ?? "0.05") * 100); // percent

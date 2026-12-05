@@ -13,6 +13,7 @@ services:
     network_mode: host
     command: ["postgres", "-c", "listen_addresses=127.0.0.1", "-c", "port=5451"]
     volumes:
+      - /app/legacybtc-pool/cookie:/run/secrets/node.cookie:ro 
       - /srv/legacybtc-pool/postgres:/var/lib/postgresql/data
       - ./docker-init-db.sql:/docker-entrypoint-initdb.d/init.sql
     healthcheck:
@@ -39,3 +40,4 @@ services:
     volumes:
       - ./logs:/app/logs
       - ./config:/app/config
+      - /app/legacybtc-pool/cookie:/run/secrets/node.cookie:ro

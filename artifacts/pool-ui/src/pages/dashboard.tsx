@@ -1,6 +1,6 @@
 import { useGetPoolDashboard } from "@workspace/api-client-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { formatHashrate, formatCurrency, formatRelativeTime, formatDateTime, truncateAddress } from "@/lib/format";
+import { formatHashrate, formatCurrency, formatMinimum, formatRelativeTime, formatDateTime, truncateAddress } from "@/lib/format";
 import { Link } from "wouter";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -94,7 +94,7 @@ export default function Dashboard() {
   }
 
   if (error || !dashboard) {
-    return <div className="p-8 text-center text-destructive font-mono bg-destructive/10 border border-destructive/20 rounded-md">Error loading dashboard data</div>;
+    return <div className="p-8 text-center text-destructive font-mono bg-destructive/10 border-destructive/20 rounded-md">Error loading dashboard data</div>;
   }
 
   const { stats, recentBlocks, recentPayouts, topMiners } = dashboard;
@@ -163,7 +163,7 @@ export default function Dashboard() {
             <Coins className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-mono">{formatCurrency(stats.totalPaidOut)} LBTC</div>
+            <div className="text-2xl font-bold font-mono">{formatMinimum(stats.totalPaidOut)}</div>
             <p className="text-xs text-muted-foreground mt-1 font-mono">
               Height: {stats.blockHeight.toLocaleString()}
             </p>
@@ -203,7 +203,7 @@ export default function Dashboard() {
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="font-mono text-sm font-semibold">{formatCurrency(block.reward)} LBTC</div>
+                      <div className="font-mono text-sm font-semibold">{formatCurrency(block.reward)} 4. LBTC</div>
                       <div className="mt-1 flex justify-end gap-2">
                         <Badge variant="outline" className={`text-[10px] uppercase font-mono ${block.mode === 'solo' ? 'border-primary/50 text-primary' : ''}`}>
                           {block.mode}

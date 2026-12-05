@@ -2,6 +2,7 @@ import { db, blocksTable, payoutsTable } from "@workspace/db";
 import { sql, eq, and, inArray, asc } from "drizzle-orm";
 import { rpcCall, sendMany } from "./rpc";
 import { logger } from "./logger";
+import { isFeeAutoTransferEnabled } from "./fee-settings";
 
 const DEV_FEE = parseFloat(process.env["DEV_FEE"] ?? "0.05");
 const DEV_FEE_ADDRESS = process.env["DEV_FEE_ADDRESS"] ?? "LTFN539rxb8X9jCfzEHin52Gdq8GWHYuut";
@@ -173,7 +174,7 @@ export async function processPendingPayouts(): Promise<void> {
     outputs[addr] = sat / SATOSHI;
   }
 
-  if (totalDevFee > 0) {
+  if (totalDevFee > 0 && isFeeAutoTransferEnabled()) {
     outputs[DEV_FEE_ADDRESS] = totalDevFee / SATOSHI;
   }
 

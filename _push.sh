@@ -12,4 +12,4 @@ git remote add origin git@github.com:forks-ecosystem/legacybtc-pool.git 2>/dev/n
 git branch -M main
 git push -u origin main
 
-ssh-agent -k
+#ssh-agent -k

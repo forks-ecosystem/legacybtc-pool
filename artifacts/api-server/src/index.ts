@@ -2,6 +2,7 @@ import app from "./app";
 import { logger } from "./lib/logger";
 import { startStratumServers, stopStratumServers } from "./lib/stratum";
 import { startReconciler, stopReconciler } from "./lib/block-reconciler";
+import { loadFeeSettings } from "./lib/fee-settings";
 import { validateAddress } from "./lib/rpc";
 
 const rawPort = process.env["PORT"];
@@ -39,6 +40,8 @@ if (!validated.ismine) {
 }
 
 logger.info({ devWallet }, "DEV_WALLET validated: address is owned by this node");
+
+await loadFeeSettings();
 
 // Start Stratum mining servers (SOLO + PPLNS)
 startStratumServers();

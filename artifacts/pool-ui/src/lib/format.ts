@@ -1,4 +1,5 @@
-export const EXPLORER_URL = import.meta.env.VITE_EXPLORER_URL || "https://explorer.legacycoinseed.space/search?q=";
+export const EXPLORER_URL = import.meta.env.VITE_EXPLORER_URL || "https://explorer.lbtc.forkex.life/exp-block/";
+export const EXPLORER_TX = import.meta.env.VITE_EXPLORER_TX || "https://explorer.lbtc.forkex.life/exp-tx/";
 
 export function formatHashrate(hashrate: number): string {
   if (hashrate === 0) return '0 H/s';
@@ -17,6 +18,13 @@ export function formatCurrency(amount: number): string {
   return amount.toLocaleString(undefined, {
     minimumFractionDigits: 2,
     maximumFractionDigits: 8,
+  });
+}
+
+export function formatMinimum(amount: number): string {
+  return amount.toLocaleString(undefined, {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 2,
   });
 }
 

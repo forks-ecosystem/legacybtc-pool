@@ -122,7 +122,6 @@ thead th {
   .text-sm {
     font-size: var(--text-sm);
     line-height: var(--tw-leading, var(--text-sm--line-height));
-    width: 350px;
   }
 }
 

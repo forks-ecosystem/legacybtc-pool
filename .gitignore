@@ -6,4 +6,5 @@
 /artifacts/api-server/.env
 /config/admin.json
 /config/.reload-app
+/config/fee-transfer.state
 

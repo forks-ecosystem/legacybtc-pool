@@ -5,6 +5,7 @@ import { writeFile, readFile, access } from "node:fs/promises";
 import path from "node:path";
 import net from "node:net";
 import { isConfigured, setupAdmin, verifyLogin, verifySession, logout } from "../lib/admin-auth";
+import { isFeeAutoTransferEnabled, setFeeAutoTransfer } from "../lib/fee-settings";
 import { rpcCall } from "../lib/rpc";
 
 const execAsync = promisify(execFile);
@@ -98,6 +99,29 @@ router.get("/admin/wallet-balances", authMiddleware, async (_req, res) => {
         [feeAddress]: { label: "Fee Address", address: feeAddress, balance: fee?.balance ?? 0, received: fee?.received ?? 0 },
       },
     });
+  } catch (err: any) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+router.get("/admin/fee-transfer", authMiddleware, (_req, res) => {
+  const fee = parseFloat(process.env["DEV_FEE"] ?? "0.05");
+  res.json({
+    enabled: isFeeAutoTransferEnabled(),
+    address: process.env["DEV_FEE_ADDRESS"] ?? "",
+    percent: fee < 1 ? fee * 100 : fee,
+  });
+});
+
+router.post("/admin/fee-transfer", authMiddleware, async (req, res) => {
+  const { enabled } = req.body;
+  if (typeof enabled !== "boolean") {
+    res.status(400).json({ error: "enabled must be boolean" });
+    return;
+  }
+  try {
+    await setFeeAutoTransfer(enabled);
+    res.json({ ok: true, enabled });
   } catch (err: any) {
     res.status(500).json({ error: err.message });
   }

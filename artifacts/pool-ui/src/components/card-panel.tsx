@@ -106,23 +106,6 @@ export function CardPanel() {
         </div>
       )}
     </div>
-
-    <div className="fixed bottom-11 right-0 h-4 z-[60] cursor-pointer select-none" style={{ left: `${100 - widthPct}%` }}>
-      <input
-        type="range"
-        min={0}
-        max={100}
-        value={widthPct}
-        onChange={(e) => setCardPos(Number(e.target.value))}
-        className="absolute inset-0 w-full m-0 p-0 opacity-0 cursor-pointer z-[2]"
-      />
-      <div className="absolute inset-[4px_0] z-[1] pointer-events-none">
-        <div
-          className="absolute top-1/2 w-[18px] h-[18px] rounded-full bg-primary border-2 border-white shadow-[0_0_8px_rgba(88,166,255,0.5)] z-[3]"
-          style={{ left: '0%', transform: 'translate(-50%, -50%)' }}
-        />
-      </div>
-    </div>
     </>
   );
 }

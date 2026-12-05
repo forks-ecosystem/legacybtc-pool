@@ -1,6 +1,7 @@
 import { useState, useEffect, type FormEvent } from "react";
 import { PanelLeftClose, PanelLeftOpen, LogOut, Save, Loader2 } from "lucide-react";
 import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
+import { Switch } from "@/components/ui/switch";
 import { useKeyboardList } from "@/hooks/use-keyboard-list";
 
 const API = "/api/admin";
@@ -68,6 +69,9 @@ function Admin() {
   const [edits, setEdits] = useState<ConfigData>({});
   const [services, setServices] = useState<ServiceState | null>(null);
   const [balances, setBalances] = useState<BalancesData | null>(null);
+  const [feeAuto, setFeeAuto] = useState<boolean | null>(null);
+  const [feeBusy, setFeeBusy] = useState(false);
+  const [feeMsg, setFeeMsg] = useState("");
   const [section, setSection] = useState(() => {
     try { return localStorage.getItem('admin-section') || "general"; }
     catch { return "general"; }
@@ -159,6 +163,16 @@ function Admin() {
     if (mode === "dashboard" && section === "wallet" && !balances) fetchBalances();
   }, [mode, section, balances, config]);
 
+  useEffect(() => {
+    if (mode === "dashboard" && section === "wallet" && feeAuto === null) {
+      fetch(`${API}/fee-transfer`, { headers: headers() })
+        .then((r) => {
+          if (r.ok) return r.json().then((d) => setFeeAuto(!!d.enabled));
+        })
+        .catch(() => {});
+    }
+  }, [mode, section, feeAuto]);
+
   const handleSetup = async (e: FormEvent) => {
     e.preventDefault();
     setError("");
@@ -228,6 +242,28 @@ function Admin() {
     } catch { setSaveMsg("Network error"); }
     setSaving(false);
     setTimeout(() => setSaveMsg(""), 3000);
+  };
+
+  const toggleFeeAuto = async (enabled: boolean) => {
+    const prev = feeAuto;
+    setFeeAuto(enabled);
+    setFeeBusy(true);
+    setFeeMsg("");
+    try {
+      const r = await fetch(`${API}/fee-transfer`, {
+        method: "POST",
+        headers: { ...headers(), "Content-Type": "application/json" },
+        body: JSON.stringify({ enabled }),
+      });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      setFeeMsg(enabled ? "Auto transfer enabled" : "Auto transfer disabled");
+    } catch (err) {
+      setFeeAuto(prev);
+      setFeeMsg(err instanceof Error ? err.message : String(err));
+    } finally {
+      setFeeBusy(false);
+      setTimeout(() => setFeeMsg(""), 3000);
+    }
   };
 
   const serviceAction = async (name: string, action: string) => {
@@ -445,7 +481,30 @@ function Admin() {
                     </div>
                     <div className="flex items-baseline gap-3">
                       <span className="w-28 shrink-0 text-right text-muted-foreground">Fee Address:</span>
-                      <span style={{ userSelect: "all" }}>{config.DEV_FEE_ADDRESS || "—"}</span>
+                       <span style={{ userSelect: "all" }}>{config.DEV_FEE_ADDRESS || "—"}</span>
+                    </div>
+                  </div>
+                )}
+                {section === "wallet" && config && (
+                  <div className="p-3 mb-6 bg-[#123] border border-border rounded font-mono text-xs flex items-center justify-between gap-4">
+                    <div>
+                      <div className="text-sm">Auto Transfer Fee</div>
+                      <p className="text-muted-foreground mt-1">
+                        {feeAuto === null
+                          ? "Loading…"
+                          : feeAuto
+                            ? `On — ${(() => {
+                                const f = Number(config.DEV_FEE);
+                                if (!config.DEV_FEE || Number.isNaN(f)) return "5";
+                                return String(f < 1 ? f * 100 : f);
+                              })()}% commission is sent to the Fee Address with every payout.`
+                            : "Off — commission stays in the pool wallet for manual withdrawal."}
+                      </p>
+                      {feeMsg && <p className="text-primary mt-1">{feeMsg}</p>}
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className={feeAuto ? "text-green-500" : "text-muted-foreground"}>{feeAuto ? "On" : "Off"}</span>
+                      <Switch checked={!!feeAuto} disabled={feeBusy || feeAuto === null} onCheckedChange={toggleFeeAuto} />
                     </div>
                   </div>
                 )}

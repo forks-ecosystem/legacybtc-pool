@@ -84,17 +84,17 @@ export default function Start() {
 
       <Card className="bg-card border-border">
         <CardHeader className="border-b border-border/50 pb-4">
-          <CardTitle className="text-lg font-mono uppercase">Miner Configuration (cpuminer)</CardTitle>
+          <CardTitle className="text-lg font-mono uppercase">Miner Configuration (core)</CardTitle>
         </CardHeader>
         <CardContent className="pt-6 space-y-6">
           <div className="space-y-2">
-            <h3 className="font-mono font-bold text-sm">Example cpuminer-opt command (PPLNS)</h3>
+            <h3 className="font-mono font-bold text-sm">Example legacycore-miner command (PPLNS)</h3>
             <div className="bg-background border border-border p-4 rounded-md relative group">
               <code className="font-mono text-sm text-muted-foreground block whitespace-pre-wrap break-all">
-                cpuminer-opt -a {config.algorithm} -o stratum+tcp://{config.stratumHost}:{config.pplnsPort} -u YOUR_LBTC_ADDRESS.worker_name -p x
+                legacycore-miner --stratum={config.stratumHost}:{config.pplnsPort} --wallet=YOUR_LBTC_ADDRESS --worker=name --threads=4
               </code>
               <button 
-                onClick={() => copyText(`cpuminer-opt -a ${config.algorithm} -o stratum+tcp://${config.stratumHost}:${config.pplnsPort} -u YOUR_LBTC_ADDRESS.worker_name -p x`, "Command")}
+                onClick={() => copyText(`legacycore-miner --stratum+t=${config.stratumHost}:${config.pplnsPort} -wallet=YOUR_LBTC_ADDRESS --worker=name`, "Command")}
                 className="absolute top-4 right-4 text-muted-foreground hover:text-primary transition-colors opacity-0 group-hover:opacity-100 cursor-pointer bg-background p-1 rounded-sm shadow-sm"
               >
                 <Copy className="w-4 h-4" />
@@ -127,9 +127,9 @@ export default function Start() {
           <div className="bg-primary/10 border border-primary/20 p-4 rounded-md">
             <h4 className="font-mono font-bold text-primary mb-2">Important Notes</h4>
             <ul className="list-disc list-inside font-mono text-sm text-muted-foreground space-y-1 ml-4">
-              <li>Use your exact LegacyCoin (LBTC) wallet address as the username.</li>
-              <li>Append your worker name to the address separated by a dot (e.g. <code className="text-primary bg-background px-1 py-0.5 rounded text-xs">LbtcAddress123.worker1</code>).</li>
-              <li>Password field (-p) is ignored but traditionally set to 'x'.</li>
+              <li>Use your exact LegacyCoin (LBTC) wallet address (from Cold Wallet).</li>
+              <li>Add your worker name if wont.</li>
+              <li>Password field (--passwor) is ignored but traditionally set to 'x'.</li>
               <li>Payouts run automatically when your pending balance reaches {config.payoutThreshold} {config.ticker}.</li>
             </ul>
           </div>
