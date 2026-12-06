@@ -7,6 +7,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useHealthCheck } from "@workspace/api-client-react";
 import lbtcIcon from '../img/lbtc.png';
 import lbtcIcon2 from '../img/lbtc2.png';
+import github from '../img/github.jpg';
 
 type NavItem = {
   href: string;
@@ -71,6 +72,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
       icon: <Box className="w-4 h-4" />,
     },
     { href: "https://github.com/forks-ecosystem/legacycore-miner", label: "Miner (Core)", icon: <Box className="w-4 h-4" />, external: true },
+    {
+      href: "https://github.com/forks-ecosystem",
+      label: <span className="text-blue-400">github</span>,
+      external: true,
+      icon: (
+        <img
+          src={github}
+          alt=""
+          className="w-12 h-12 rounded-full p-0.5 object-contain"
+        />
+      ),
+    },
   ], []);
 
   const findActiveIdx = useCallback(
@@ -208,7 +221,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 const isActive = !item.external &&
                   (location === item.href ||
                     (location.startsWith(item.href) && item.href !== "/"));
-                const noLeftPad = index === 0 || index === 6;
+                const noLeftPad = index === 0 || index === 6 || index === 13;
                 const inner = (
                   <div
                     onClick={() => { closeCard(); focusRightPanel(); }}
