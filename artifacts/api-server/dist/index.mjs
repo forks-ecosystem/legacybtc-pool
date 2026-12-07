@@ -20654,27 +20654,27 @@ var require_router = __commonJS({
     var slice = Array.prototype.slice;
     var flatten = Array.prototype.flat;
     var methods = METHODS.map((method) => method.toLowerCase());
-    module.exports = Router5;
+    module.exports = Router6;
     module.exports.Route = Route;
-    function Router5(options) {
-      if (!(this instanceof Router5)) {
-        return new Router5(options);
+    function Router6(options) {
+      if (!(this instanceof Router6)) {
+        return new Router6(options);
       }
       const opts = options || {};
-      function router5(req, res, next) {
-        router5.handle(req, res, next);
+      function router6(req, res, next) {
+        router6.handle(req, res, next);
       }
-      Object.setPrototypeOf(router5, this);
-      router5.caseSensitive = opts.caseSensitive;
-      router5.mergeParams = opts.mergeParams;
-      router5.params = {};
-      router5.strict = opts.strict;
-      router5.stack = [];
-      return router5;
+      Object.setPrototypeOf(router6, this);
+      router6.caseSensitive = opts.caseSensitive;
+      router6.mergeParams = opts.mergeParams;
+      router6.params = {};
+      router6.strict = opts.strict;
+      router6.stack = [];
+      return router6;
     }
-    Router5.prototype = function() {
+    Router6.prototype = function() {
     };
-    Router5.prototype.param = function param(name, fn) {
+    Router6.prototype.param = function param(name, fn) {
       if (!name) {
         throw new TypeError("argument name is required");
       }
@@ -20694,7 +20694,7 @@ var require_router = __commonJS({
       params.push(fn);
       return this;
     };
-    Router5.prototype.handle = function handle(req, res, callback) {
+    Router6.prototype.handle = function handle(req, res, callback) {
       if (!callback) {
         throw new TypeError("argument callback is required");
       }
@@ -20821,7 +20821,7 @@ var require_router = __commonJS({
         }
       }
     };
-    Router5.prototype.use = function use(handler) {
+    Router6.prototype.use = function use(handler) {
       let offset = 0;
       let path5 = "/";
       if (typeof handler !== "function") {
@@ -20854,7 +20854,7 @@ var require_router = __commonJS({
       }
       return this;
     };
-    Router5.prototype.route = function route(path5) {
+    Router6.prototype.route = function route(path5) {
       const route2 = new Route(path5);
       const layer = new Layer(path5, {
         sensitive: this.caseSensitive,
@@ -20869,7 +20869,7 @@ var require_router = __commonJS({
       return route2;
     };
     methods.concat("all").forEach(function(method) {
-      Router5.prototype[method] = function(path5) {
+      Router6.prototype[method] = function(path5) {
         const route = this.route(path5);
         route[method].apply(route, slice.call(arguments, 1));
         return this;
@@ -21052,13 +21052,13 @@ var require_application = __commonJS({
     var compileTrust = require_utils3().compileTrust;
     var resolve = __require("node:path").resolve;
     var once = require_once();
-    var Router5 = require_router();
+    var Router6 = require_router();
     var slice = Array.prototype.slice;
     var flatten = Array.prototype.flat;
     var app2 = exports = module.exports = {};
     var trustProxyDefaultSymbol = "@@symbol:trust_proxy_default";
     app2.init = function init() {
-      var router5 = null;
+      var router6 = null;
       this.cache = /* @__PURE__ */ Object.create(null);
       this.engines = /* @__PURE__ */ Object.create(null);
       this.settings = /* @__PURE__ */ Object.create(null);
@@ -21067,13 +21067,13 @@ var require_application = __commonJS({
         configurable: true,
         enumerable: true,
         get: function getrouter() {
-          if (router5 === null) {
-            router5 = new Router5({
+          if (router6 === null) {
+            router6 = new Router6({
               caseSensitive: this.enabled("case sensitive routing"),
               strict: this.enabled("strict routing")
             });
           }
-          return router5;
+          return router6;
         }
       });
     };
@@ -21144,15 +21144,15 @@ var require_application = __commonJS({
       if (fns.length === 0) {
         throw new TypeError("app.use() requires a middleware function");
       }
-      var router5 = this.router;
+      var router6 = this.router;
       fns.forEach(function(fn2) {
         if (!fn2 || !fn2.handle || !fn2.set) {
-          return router5.use(path5, fn2);
+          return router6.use(path5, fn2);
         }
         debug(".use app under %s", path5);
         fn2.mountpath = path5;
         fn2.parent = this;
-        router5.use(path5, function mounted_app(req, res, next) {
+        router6.use(path5, function mounted_app(req, res, next) {
           var orig = req.app;
           fn2.handle(req, res, function(err) {
             Object.setPrototypeOf(req, orig.request);
@@ -23725,7 +23725,7 @@ var require_express = __commonJS({
     var EventEmitter = __require("node:events").EventEmitter;
     var mixin = require_merge_descriptors();
     var proto = require_application();
-    var Router5 = require_router();
+    var Router6 = require_router();
     var req = require_request();
     var res = require_response();
     exports = module.exports = createApplication;
@@ -23747,8 +23747,8 @@ var require_express = __commonJS({
     exports.application = proto;
     exports.request = req;
     exports.response = res;
-    exports.Route = Router5.Route;
-    exports.Router = Router5;
+    exports.Route = Router6.Route;
+    exports.Router = Router6;
     exports.json = bodyParser.json;
     exports.raw = bodyParser.raw;
     exports.static = require_serve_static();
@@ -33852,14 +33852,14 @@ var init_rpc = __esm({
 });
 
 // src/app.ts
-var import_express5 = __toESM(require_express2(), 1);
+var import_express6 = __toESM(require_express2(), 1);
 var import_cors = __toESM(require_lib3(), 1);
 var import_pino_http = __toESM(require_logger(), 1);
 import path4 from "node:path";
 import { fileURLToPath } from "node:url";
 
 // src/routes/index.ts
-var import_express4 = __toESM(require_express2(), 1);
+var import_express5 = __toESM(require_express2(), 1);
 
 // src/routes/health.ts
 var import_express = __toESM(require_express2(), 1);
@@ -56503,7 +56503,7 @@ var db = drizzle(pool, { schema: schema_exports });
 init_rpc();
 var router2 = (0, import_express2.Router)();
 var SATOSHI = 1e8;
-var STRATUM_HOST = process.env["STRATUM_HOST"] ?? "pool.legacybtc.example.com";
+var STRATUM_HOST = process.env["STRATUM_HOST"] ?? "forkex.life";
 var SOLO_PORT = parseInt(process.env["STRATUM_SOLO_PORT"] ?? "3331");
 var PPLNS_PORT = parseInt(process.env["STRATUM_PPLNS_PORT"] ?? "3333");
 var DEV_FEE = Math.round(parseFloat(process.env["DEV_FEE"] ?? "0.05") * 100);
@@ -56735,6 +56735,46 @@ router2.get("/pool/blocks", async (req, res) => {
     res.status(500).json({ error: "Internal server error" });
   }
 });
+router2.get("/pool/blocks/stats", async (req, res) => {
+  try {
+    const rawDays = Number(req.query["days"] ?? 30);
+    const days = Number.isFinite(rawDays) ? Math.min(Math.max(Math.trunc(rawDays), 1), 365) : 30;
+    const result = await db.execute(sql`
+      WITH dedup AS (
+        SELECT height, reward, found_at, mode,
+               row_number() OVER (PARTITION BY height ORDER BY confirmed DESC, found_at DESC) AS rn
+        FROM blocks
+      )
+      SELECT to_char(date_trunc('day', found_at AT TIME ZONE 'UTC'), 'YYYY-MM-DD') AS day,
+             count(*)::int AS blocks,
+             coalesce(sum(reward), 0)::bigint AS reward,
+             count(*) FILTER (WHERE mode = 'solo')::int AS solo,
+             count(*) FILTER (WHERE mode = 'pplns')::int AS pplns
+      FROM dedup
+      WHERE rn = 1 AND found_at >= now() - (${days} * interval '1 day')
+      GROUP BY 1
+      ORDER BY 1
+    `);
+    const rows = result.rows ?? result;
+    const series = rows.map((r) => ({
+      date: String(r.day),
+      blocks: Number(r.blocks),
+      reward: toCoins(Number(r.reward)),
+      solo: Number(r.solo),
+      pplns: Number(r.pplns)
+    }));
+    const totalBlocks = series.reduce((a, b) => a + b.blocks, 0);
+    const totalReward = series.reduce((a, b) => a + b.reward, 0);
+    const bestDay = series.reduce(
+      (acc, cur) => !acc || cur.blocks > acc.blocks ? { date: cur.date, blocks: cur.blocks } : acc,
+      null
+    );
+    res.json({ days, series, totalBlocks, totalReward, bestDay });
+  } catch (err) {
+    req.log.error({ err }, "getBlocksStats failed");
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
 router2.get("/pool/payouts", async (req, res) => {
   try {
     const query = ListPayoutsQueryParams.safeParse(req.query);
@@ -56937,8 +56977,129 @@ router2.get("/pool/miners/:address/shares", async (req, res) => {
 });
 var pool_default = router2;
 
-// src/routes/admin.ts
+// src/routes/stats.ts
 var import_express3 = __toESM(require_express2(), 1);
+init_rpc();
+var router3 = (0, import_express3.Router)();
+var SATOSHI2 = 1e8;
+var DEV_FEE_PERCENT = Math.round(parseFloat(process.env["DEV_FEE"] ?? "0.05") * 100);
+var POOL_NAME = process.env["MPS_POOL_NAME"] ?? "LegacyBTC Pool";
+var POOL_URL = process.env["MPS_POOL_URL"] ?? "https://pool.lbtc.forkex.life";
+var POOL_FEE = parseFloat(process.env["MPS_POOL_FEE"] ?? String(DEV_FEE_PERCENT));
+var cached2 = null;
+var CACHE_TTL_MS = 6e4;
+function toCoins2(satoshis) {
+  return satoshis / SATOSHI2;
+}
+async function hashrateForWindow(windowSec) {
+  const cutoff = new Date(Date.now() - windowSec * 1e3);
+  const [row] = await db.select({
+    shares: sql`count(*)::int`,
+    totalDiff: sql`coalesce(sum(difficulty), 0)`
+  }).from(sharesTable).where(gte(sharesTable.createdAt, cutoff));
+  const diffSum = Number(row?.totalDiff ?? 0);
+  return {
+    hashrate: diffSum * DIFF1_HASHES / windowSec,
+    shares: Number(row?.shares ?? 0)
+  };
+}
+router3.get("/stats", async (req, res) => {
+  try {
+    if (cached2 && Date.now() - cached2.at < CACHE_TTL_MS) {
+      res.setHeader("Cache-Control", "public, max-age=60");
+      res.json(cached2.body);
+      return;
+    }
+    const activeCutoff = new Date(Date.now() - 15 * 60 * 1e3);
+    const [workersRow, minersRow, h15, h1h, h24h, blockStats, lastBlockRow, blocks24Row] = await Promise.all([
+      db.select({ c: count() }).from(workersTable).where(gte(workersTable.lastSeen, activeCutoff)).then((r) => r[0]),
+      db.select({ c: sql`count(distinct address)::int` }).from(workersTable).where(gte(workersTable.lastSeen, activeCutoff)).then((r) => r[0]),
+      hashrateForWindow(15 * 60),
+      hashrateForWindow(60 * 60),
+      hashrateForWindow(24 * 60 * 60),
+      db.select({
+        total: sql`count(distinct height)::int`,
+        lastFound: sql`max(found_at)`
+      }).from(blocksTable).then((r) => r[0]),
+      db.select({
+        height: blocksTable.height,
+        hash: blocksTable.hash,
+        reward: blocksTable.reward,
+        foundAt: blocksTable.foundAt,
+        finderAddress: blocksTable.finderAddress,
+        mode: blocksTable.mode
+      }).from(blocksTable).orderBy(desc(blocksTable.foundAt)).limit(10),
+      db.select({ c: sql`count(distinct height)::int` }).from(blocksTable).where(gte(blocksTable.foundAt, new Date(Date.now() - 24 * 60 * 60 * 1e3))).then((r) => r[0])
+    ]);
+    let networkHashrate = 0;
+    let networkDifficulty = 0;
+    let blockHeight = 0;
+    try {
+      const info = await getBlockchainInfo();
+      const nh = info.networkhashps;
+      networkHashrate = typeof nh === "object" && nh !== null ? Number(nh.hps ?? 0) : Number(nh ?? 0);
+      networkDifficulty = Number(info.difficulty ?? 0);
+      blockHeight = Number(info.blocks ?? 0);
+    } catch {
+    }
+    const lastBlock = lastBlockRow[0];
+    const body = {
+      // Identity
+      pool_name: POOL_NAME,
+      pool_url: POOL_URL,
+      coin: "LegacyCoin",
+      ticker: "LBTC",
+      algorithm: "yespower",
+      payout_system: "PPLNS/SOLO",
+      fee: POOL_FEE,
+      stratum: {
+        host: process.env["STRATUM_HOST"] ?? "forkex.life",
+        solo_port: Number(process.env["STRATUM_SOLO_PORT"] ?? 3331),
+        pplns_port: Number(process.env["STRATUM_PPLNS_PORT"] ?? 3333)
+      },
+      // Pool hashrate, H/s
+      hashrate: Math.round(h15.hashrate),
+      hashrate_1h: Math.round(h1h.hashrate),
+      hashrate_24h: Math.round(h24h.hashrate),
+      hashrate_unit: "H/s",
+      // Participants
+      workers: Number(workersRow?.c ?? 0),
+      miners: Number(minersRow?.c ?? 0),
+      // Blocks
+      blocks_total: Number(blockStats?.total ?? 0),
+      blocks_24h: Number(blocks24Row?.c ?? 0),
+      lastblock: lastBlock ? Number(lastBlock.height) : null,
+      lastblocktime: lastBlock ? Math.floor(new Date(lastBlock.foundAt).getTime() / 1e3) : null,
+      lastblockhash: lastBlock ? lastBlock.hash : null,
+      lastblockreward: lastBlock ? toCoins2(Number(lastBlock.reward)) : null,
+      // Network
+      block_height: blockHeight,
+      network_hashrate: Math.round(networkHashrate),
+      network_difficulty: networkDifficulty,
+      // Detail
+      recent_blocks: lastBlockRow.map((b) => ({
+        height: Number(b.height),
+        hash: b.hash,
+        reward: toCoins2(Number(b.reward)),
+        finder: b.finderAddress,
+        mode: b.mode,
+        time: Math.floor(new Date(b.foundAt).getTime() / 1e3)
+      })),
+      updated: (/* @__PURE__ */ new Date()).toISOString(),
+      cache_ttl: 60
+    };
+    cached2 = { at: Date.now(), body };
+    res.setHeader("Cache-Control", "public, max-age=60");
+    res.json(body);
+  } catch (err) {
+    req.log.error({ err }, "getPublicStats failed");
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+var stats_default = router3;
+
+// src/routes/admin.ts
+var import_express4 = __toESM(require_express2(), 1);
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { writeFile as writeFile3, readFile as readFile3 } from "node:fs/promises";
@@ -57039,7 +57200,7 @@ init_rpc();
 var execAsync = promisify(execFile);
 var ENV_PATH = path3.resolve(process.cwd(), "config", "pool.env");
 var ENV_RELOAD_PATH = path3.join(path3.dirname(ENV_PATH), ".reload-app");
-var router3 = (0, import_express3.Router)();
+var router4 = (0, import_express4.Router)();
 function authMiddleware(req, res, next) {
   const authHeader = req.headers["authorization"];
   const token = authHeader?.startsWith("Bearer ") ? authHeader.slice(7) : null;
@@ -57055,11 +57216,11 @@ function authMiddleware(req, res, next) {
     }
   });
 }
-router3.get("/admin/status", async (_req, res) => {
+router4.get("/admin/status", async (_req, res) => {
   const configured = await isConfigured();
   res.json({ configured });
 });
-router3.post("/admin/setup", async (req, res) => {
+router4.post("/admin/setup", async (req, res) => {
   if (await isConfigured()) {
     res.status(400).json({ error: "Admin already configured" });
     return;
@@ -57072,7 +57233,7 @@ router3.post("/admin/setup", async (req, res) => {
   const token = await setupAdmin(login, password);
   res.json({ token });
 });
-router3.post("/admin/login", async (req, res) => {
+router4.post("/admin/login", async (req, res) => {
   const { login, password } = req.body;
   if (!login || !password) {
     res.status(400).json({ error: "Login and password required" });
@@ -57085,7 +57246,7 @@ router3.post("/admin/login", async (req, res) => {
     res.status(401).json({ error: "Invalid credentials" });
   }
 });
-router3.post("/admin/logout", authMiddleware, async (req, res) => {
+router4.post("/admin/logout", authMiddleware, async (req, res) => {
   const authHeader = req.headers["authorization"];
   const token = authHeader?.startsWith("Bearer ") ? authHeader.slice(7) : "";
   await logout(token);
@@ -57094,7 +57255,7 @@ router3.post("/admin/logout", authMiddleware, async (req, res) => {
 function maskDbUrl(url2) {
   return url2.replace(/:\/\/[^:]+:([^@]+)@/, (m, p) => m.replace(p, "****"));
 }
-router3.get("/admin/wallet-balances", authMiddleware, async (_req, res) => {
+router4.get("/admin/wallet-balances", authMiddleware, async (_req, res) => {
   try {
     const { listUnspent: listUnspent2, getBalance: getBalance2, getAddressBalance: getAddressBalance2 } = await Promise.resolve().then(() => (init_rpc(), rpc_exports));
     const devWallet2 = process.env["DEV_WALLET"] ?? "";
@@ -57121,7 +57282,7 @@ router3.get("/admin/wallet-balances", authMiddleware, async (_req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
-router3.get("/admin/fee-transfer", authMiddleware, (_req, res) => {
+router4.get("/admin/fee-transfer", authMiddleware, (_req, res) => {
   const fee = parseFloat(process.env["DEV_FEE"] ?? "0.05");
   res.json({
     enabled: isFeeAutoTransferEnabled(),
@@ -57129,7 +57290,7 @@ router3.get("/admin/fee-transfer", authMiddleware, (_req, res) => {
     percent: fee < 1 ? fee * 100 : fee
   });
 });
-router3.post("/admin/fee-transfer", authMiddleware, async (req, res) => {
+router4.post("/admin/fee-transfer", authMiddleware, async (req, res) => {
   const { enabled } = req.body;
   if (typeof enabled !== "boolean") {
     res.status(400).json({ error: "enabled must be boolean" });
@@ -57142,7 +57303,7 @@ router3.post("/admin/fee-transfer", authMiddleware, async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
-router3.get("/admin/dashboard", authMiddleware, async (_req, res) => {
+router4.get("/admin/dashboard", authMiddleware, async (_req, res) => {
   const env = process.env;
   res.json({
     PORT: env["PORT"] ?? "",
@@ -57207,14 +57368,14 @@ async function systemctl(action, unit) {
     return { ok: false, output: err.stderr || err.message };
   }
 }
-router3.get("/admin/services", authMiddleware, async (_req, res) => {
+router4.get("/admin/services", authMiddleware, async (_req, res) => {
   const result = {};
   for (const [key, svc] of Object.entries(SERVICES)) {
     result[key] = { name: svc.unit, hint: svc.hint, status: await serviceStatus(key) };
   }
   res.json(result);
 });
-router3.post("/admin/services/:name/:action", authMiddleware, async (req, res) => {
+router4.post("/admin/services/:name/:action", authMiddleware, async (req, res) => {
   const name = req.params.name;
   const action = req.params.action;
   const svc = SERVICES[name];
@@ -57225,7 +57386,7 @@ router3.post("/admin/services/:name/:action", authMiddleware, async (req, res) =
   const result = await systemctl(action, svc.unit);
   res.json(result);
 });
-router3.get("/admin/config", authMiddleware, async (_req, res) => {
+router4.get("/admin/config", authMiddleware, async (_req, res) => {
   const env = process.env;
   const raw = {};
   const keys = [
@@ -57248,7 +57409,7 @@ router3.get("/admin/config", authMiddleware, async (_req, res) => {
   for (const k of keys) raw[k] = env[k] ?? "";
   res.json(raw);
 });
-router3.post("/admin/config", authMiddleware, async (req, res) => {
+router4.post("/admin/config", authMiddleware, async (req, res) => {
   const allowed = /* @__PURE__ */ new Set([
     "PORT",
     "STRATUM_PPLNS_PORT",
@@ -57292,18 +57453,19 @@ router3.post("/admin/config", authMiddleware, async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
-var admin_default = router3;
+var admin_default = router4;
 
 // src/routes/index.ts
-var router4 = (0, import_express4.Router)();
-router4.use(health_default);
-router4.use(pool_default);
-router4.use(admin_default);
-var routes_default = router4;
+var router5 = (0, import_express5.Router)();
+router5.use(health_default);
+router5.use(pool_default);
+router5.use(stats_default);
+router5.use(admin_default);
+var routes_default = router5;
 
 // src/app.ts
 init_logger();
-var app = (0, import_express5.default)();
+var app = (0, import_express6.default)();
 app.use(
   (0, import_pino_http.default)({
     logger,
@@ -57324,8 +57486,8 @@ app.use(
   })
 );
 app.use((0, import_cors.default)());
-app.use(import_express5.default.json());
-app.use(import_express5.default.urlencoded({ extended: true }));
+app.use(import_express6.default.json());
+app.use(import_express6.default.urlencoded({ extended: true }));
 app.use("/api", routes_default);
 var publicDir = path4.resolve(
   path4.dirname(fileURLToPath(import.meta.url)),
@@ -57335,7 +57497,7 @@ var publicDir = path4.resolve(
   "dist",
   "public"
 );
-app.use(import_express5.default.static(publicDir));
+app.use(import_express6.default.static(publicDir));
 app.use((_req, res) => {
   res.sendFile(path4.join(publicDir, "index.html"));
 });
@@ -58147,7 +58309,7 @@ init_logger();
 var DEV_FEE3 = parseFloat(process.env["DEV_FEE"] ?? "0.05");
 var DEV_FEE_ADDRESS = process.env["DEV_FEE_ADDRESS"] ?? "LTFN539rxb8X9jCfzEHin52Gdq8GWHYuut";
 var RECONCILE_INTERVAL_MS = 6e4;
-var SATOSHI2 = 1e8;
+var SATOSHI3 = 1e8;
 var COINBASE_MATURITY = 100;
 function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
@@ -58273,10 +58435,10 @@ async function processPendingPayouts() {
   }
   const outputs = {};
   for (const [addr, sat] of addrMap) {
-    outputs[addr] = sat / SATOSHI2;
+    outputs[addr] = sat / SATOSHI3;
   }
   if (totalDevFee > 0 && isFeeAutoTransferEnabled()) {
-    outputs[DEV_FEE_ADDRESS] = totalDevFee / SATOSHI2;
+    outputs[DEV_FEE_ADDRESS] = totalDevFee / SATOSHI3;
   }
   try {
     const result = await sendMany(outputs, 5e-4);

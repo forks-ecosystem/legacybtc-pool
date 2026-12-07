@@ -359,6 +359,52 @@ router.get("/pool/blocks", async (req, res): Promise<void> => {
   }
 });
 
+// GET /pool/blocks/stats
+router.get("/pool/blocks/stats", async (req, res): Promise<void> => {
+  try {
+    const rawDays = Number(req.query["days"] ?? 30);
+    const days = Number.isFinite(rawDays) ? Math.min(Math.max(Math.trunc(rawDays), 1), 365) : 30;
+
+    const result = await db.execute(sql`
+      WITH dedup AS (
+        SELECT height, reward, found_at, mode,
+               row_number() OVER (PARTITION BY height ORDER BY confirmed DESC, found_at DESC) AS rn
+        FROM blocks
+      )
+      SELECT to_char(date_trunc('day', found_at AT TIME ZONE 'UTC'), 'YYYY-MM-DD') AS day,
+             count(*)::int AS blocks,
+             coalesce(sum(reward), 0)::bigint AS reward,
+             count(*) FILTER (WHERE mode = 'solo')::int AS solo,
+             count(*) FILTER (WHERE mode = 'pplns')::int AS pplns
+      FROM dedup
+      WHERE rn = 1 AND found_at >= now() - (${days} * interval '1 day')
+      GROUP BY 1
+      ORDER BY 1
+    `);
+
+    const rows = ((result as any).rows ?? result) as any[];
+    const series = rows.map((r) => ({
+      date: String(r.day),
+      blocks: Number(r.blocks),
+      reward: toCoins(Number(r.reward)),
+      solo: Number(r.solo),
+      pplns: Number(r.pplns),
+    }));
+
+    const totalBlocks = series.reduce((a, b) => a + b.blocks, 0);
+    const totalReward = series.reduce((a, b) => a + b.reward, 0);
+    const bestDay = series.reduce<{ date: string; blocks: number } | null>(
+      (acc, cur) => (!acc || cur.blocks > acc.blocks ? { date: cur.date, blocks: cur.blocks } : acc),
+      null,
+    );
+
+    res.json({ days, series, totalBlocks, totalReward, bestDay });
+  } catch (err) {
+    req.log.error({ err }, "getBlocksStats failed");
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+
 // GET /pool/payouts
 router.get("/pool/payouts", async (req, res): Promise<void> => {
   try {

@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { LayoutDashboard, Users, Box, ArrowRightLeft, Terminal, Cpu, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { LayoutDashboard, Users, Box, ArrowRightLeft, Terminal, Cpu, PanelLeftClose, PanelLeftOpen, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CardPanel } from "@/components/card-panel";
 import { useCard } from "@/hooks/use-card";
@@ -47,6 +47,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     { href: "/",       label: "Dashboard", icon: <LayoutDashboard className="w-4 h-4" /> },
     { href: "/miners", label: "Miners",    icon: <Users className="w-4 h-4" /> },
     { href: "/blocks", label: "Blocks",    icon: <Box className="w-4 h-4" /> },
+    { href: "/stats",  label: "Statistics", icon: <BarChart3 className="w-4 h-4" /> },
     { href: "/payouts",label: "Payouts",   icon: <ArrowRightLeft className="w-4 h-4" /> },
     { href: "/start",  label: "Getting Started", icon: <Terminal className="w-4 h-4" /> },
     {
@@ -221,7 +222,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 const isActive = !item.external &&
                   (location === item.href ||
                     (location.startsWith(item.href) && item.href !== "/"));
-                const noLeftPad = index === 0 || index === 6 || index === 13;
+                const noLeftPad = index === 0 || index === 7 || index === 14;
                 const inner = (
                   <div
                     onClick={() => { closeCard(); focusRightPanel(); }}
