@@ -130,6 +130,8 @@ Rewards are distributed proportionally based on shares within a sliding window o
 | Method | Path | Description |
 |--------|------|-------------|
 | GET | `/api/healthz` | Health check |
+| GET | `/api/stats` | Public aggregate stats for miningpoolstats.stream |
+| GET | `/api/currencies` | Yiimp-compatible currencies feed |
 | GET | `/api/pool/stats` | Pool statistics |
 | GET | `/api/pool/dashboard` | Combined dashboard |
 | GET | `/api/pool/config` | Pool connection settings |
@@ -145,6 +147,8 @@ Rewards are distributed proportionally based on shares within a sliding window o
 | POST | `/api/admin/services/:name/:action` | Control services |
 | GET | `/api/admin/config` | Get pool config |
 | POST | `/api/admin/config` | Update pool config |
+
+`/api/currencies` отдаёт живой Yiimp-совместимый объект `{ "LBTC": { ... } }`. Значения `hashrate` и `network_hashrate` — в H/s, `blocktime` — целевой интервал блока из `getblockchaininfo` (`target_spacing_seconds`, с fallback на `MPS_BLOCK_TIME`), `24h_btc` — `0`, так как подтверждённой BTC-пары у LBTC нет.
 
 ## Database Schema
 

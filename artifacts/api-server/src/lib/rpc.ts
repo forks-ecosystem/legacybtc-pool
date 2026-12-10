@@ -103,6 +103,11 @@ export interface BlockchainInfo {
   difficulty: number;
   networkhashps?: number | { hps: number };
   current_bits?: string;
+  // Целевой интервал блока сети — используется в Yiimp-совместимом API.
+  target_spacing_seconds?: number;
+  average_block_time_seconds?: number;
+  ticker?: string;
+  coin?: string;
 }
 
 const DIFF1_TARGET = BigInt("0x00007fffff000000000000000000000000000000000000000000000000000000");
